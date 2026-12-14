@@ -1,0 +1,7 @@
+[
+  {"id": 101, "sender": "Ірина", "region": "Захід", "delivery_parts": [80, 20]},
+  {"id": 104, "sender": "Максим", "region": "Схід", "delivery_parts": [120, 60]},
+  {"id": 102, "sender": "Олена", "region": "Захід", "delivery_parts": [100, 50]},
+  {"id": 103, "sender": "Тарас", "region": "Південь", "delivery_parts": [65, 15]},
+  {"id": 105, "sender": "Софія", "region": "Північ", "delivery_parts": [100, 10]}
+]
