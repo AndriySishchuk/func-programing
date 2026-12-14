@@ -14,22 +14,24 @@
 
 ## Структура
 - core.py — типи, фільтрація, композиція, розрахунок, підсумок і фабрика make_processor.
+- main.py — точка входу, викликає run() з app.py.
 - app.py — дві змінні політики Callable, приклади та виведення.
-- tests/test_core.py — 9 тестів, сумісних із pytest та unittest.
+- tests/test_core.py — 12 тестів, з них 9 доступні також через unittest.
+- tests/test_policies.py — 3 додаткові тести з фікстурою pytest.
 - requirements.txt — засоби тестування, перевірки типів і стилю.
 
 ## Запуск із каталогу lab01 (Python 3.10+)
 ```bash
-python app.py
+python main.py
 python -m pip install -r requirements.txt
 python -m pytest -v
-python -m mypy core.py app.py tests/test_core.py
+python -m mypy --strict core.py app.py main.py tests/
 python -m black --check .
 python -m ruff check .
 ```
 
-Без встановлення залежностей можна запустити ті самі тести командою
-`python -m unittest discover -s tests -v`.
+Без встановлення залежностей можна запустити 9 базових тестів командою
+`python -m unittest discover -s tests -p "test_core.py" -v`.
 
 Очікуваний результат: №101 — 1000 грн, №102 — 1900 грн, №104 — 2700 грн.
 №103 неактивний. Разом 3 поліси на 5600 грн.

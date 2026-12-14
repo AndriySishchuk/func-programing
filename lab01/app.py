@@ -35,6 +35,10 @@ def render_report(report: Report) -> None:
     print(f'Сума страхових премій: {report["total"]:.2f} грн')
 
 
-if __name__ == "__main__":
+def run() -> None:
     process = make_processor(risk=risk_factor, discount=loyalty_discount)
     render_report(process(sample()))
+
+
+if __name__ == "__main__":
+    run()
