@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import deque
 from collections.abc import Iterator
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache, lru_cache
 from random import Random
 
 
@@ -76,7 +76,7 @@ def dfs_preorder_iter(t: Node | None) -> list[int]:
     return result
 
 
-@lru_cache(maxsize=None)
+@cache
 def fib(n: int) -> int:
     if n < 0:
         raise ValueError("Negative index")
@@ -94,7 +94,7 @@ def fib_iter(n: int) -> int:
     return a
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=65536)
 def palindrome_range(text: str, left: int, right: int) -> bool:
     if left >= right:
         return True
@@ -118,7 +118,7 @@ def is_palindrome_iter(text: str) -> bool:
 def longest_palindrome(text: str) -> str:
     """Return the leftmost longest contiguous palindrome."""
 
-    @lru_cache(maxsize=None)
+    @cache
     def best(left: int, right: int) -> tuple[int, int]:
         if left >= right or palindrome_range(text, left, right):
             return left, right - left + 1
