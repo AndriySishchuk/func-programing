@@ -1,0 +1,26 @@
+name: Lab04 checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: lab04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q --durations=5 --durations-min=0
+      - run: python -m mypy algorithms.py main.py tests
+      - if: always()
+        run: python -m black --check --diff .
+      - if: always()
+        run: python -m ruff check .
+
