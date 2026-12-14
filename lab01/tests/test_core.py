@@ -1,6 +1,11 @@
+import sys
 from copy import deepcopy
 from decimal import Decimal
+from pathlib import Path
 from unittest import TestCase
+
+# Support test discovery from the repository root and from lab01.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app import loyalty_discount, risk_factor, sample
 from core import active_only, compose, final_premium, make_multiplier, make_processor
@@ -44,7 +49,7 @@ class TestPolicies(TestCase):
         self.assertEqual(rates, list(map(Decimal, ["0", ".05", ".05", ".10"])))
 
     def test_empty(self) -> None:
-        for batch in ([], self.data[2:3]):
+        for batch in (self.data[:0], self.data[2:3]):
             self.assertEqual(self.process(batch), dict(count=0, policies=[], total=0))
 
     def test_composition(self) -> None:
@@ -54,3 +59,24 @@ class TestPolicies(TestCase):
     def test_rounding(self) -> None:
         value = final_premium(Decimal("1.01"), Decimal("1.5"), Decimal(0))
         self.assertEqual(value, Decimal("1.52"))
+
+
+def test_risk_policy_only() -> None:
+    process = make_processor(risk=risk_factor, discount=lambda years: Decimal(0))
+    assert process(sample())["total"] == Decimal("6000.00")
+
+
+def test_discount_policy_only() -> None:
+    process = make_processor(risk=lambda level: Decimal(1), discount=loyalty_discount)
+    assert process(sample())["total"] == Decimal("4320.00")
+
+
+def test_no_mutation_after_repeated_calls() -> None:
+    policies = sample()
+    original = deepcopy(policies)
+    process = make_processor(risk=risk_factor, discount=loyalty_discount)
+    first = process(policies)
+    second = process(policies)
+    assert first == second
+    assert first["policies"] is not second["policies"]
+    assert policies == original
