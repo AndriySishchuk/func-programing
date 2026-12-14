@@ -1,8 +1,8 @@
 from dataclasses import FrozenInstanceError
 from decimal import Decimal
 from operator import setitem
-from typing import Any, cast
 from types import MappingProxyType
+from typing import Any, cast
 from unittest import TestCase
 
 from core import (
@@ -18,7 +18,7 @@ from model import Coverage, Policy
 class TestPolicy(TestCase):
     def test_no_mutation(self) -> None:
         p = Policy(1)
-        c = Coverage("Home", Decimal("1000"))
+        c = Coverage("Home", Decimal(1000))
         q = add_coverage(p, c)
         self.assertIsNot(p, q)
         self.assertEqual(p.coverages, ())
@@ -27,7 +27,7 @@ class TestPolicy(TestCase):
 
     def test_frozen(self) -> None:
         with self.assertRaises(FrozenInstanceError):
-            setattr(Policy(1), "id", 2)
+            cast(Any, Policy(1)).id = 2
 
     def test_read_only(self) -> None:
         source = {"name": "A"}
@@ -81,4 +81,4 @@ class TestPolicy(TestCase):
         with self.assertRaises(ValueError):
             apply_discount(Policy(1), Decimal("1.1"))
         with self.assertRaises(ValueError):
-            Coverage("A", Decimal("-1"))
+            Coverage("A", Decimal(-1))
