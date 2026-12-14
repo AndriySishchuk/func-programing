@@ -33,7 +33,7 @@ class Policy:
     coverages: tuple[Coverage, ...] = ()
     risks: frozenset[str] = frozenset()
     client_meta: Mapping[str, object] = field(default_factory=dict, hash=False)
-    discount: Decimal = Decimal("0")
+    discount: Decimal = Decimal(0)
 
     def __post_init__(self) -> None:
         if not self.discount.is_finite() or not 0 <= self.discount <= 1:
