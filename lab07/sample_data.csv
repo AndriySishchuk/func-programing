@@ -1,0 +1,7 @@
+name,minutes,data_gb,sms,price
+Start,200,15,50,100
+Plus,500,20,100,170
+Max,600,30,100,200
+Base,300,10,50,120
+Talk,1000,15,100,180
+Mini,400,5,30,80

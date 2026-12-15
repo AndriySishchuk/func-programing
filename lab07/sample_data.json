@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Start",
+    "minutes": "200",
+    "data_gb": "15",
+    "sms": "50",
+    "price": "100"
+  },
+  {
+    "name": "Plus",
+    "minutes": "500",
+    "data_gb": "20",
+    "sms": "100",
+    "price": "170"
+  },
+  {
+    "name": "Max",
+    "minutes": "600",
+    "data_gb": "30",
+    "sms": "100",
+    "price": "200"
+  },
+  {
+    "name": "Base",
+    "minutes": "300",
+    "data_gb": "10",
+    "sms": "50",
+    "price": "120"
+  },
+  {
+    "name": "Talk",
+    "minutes": "1000",
+    "data_gb": "15",
+    "sms": "100",
+    "price": "180"
+  },
+  {
+    "name": "Mini",
+    "minutes": "400",
+    "data_gb": "5",
+    "sms": "30",
+    "price": "80"
+  }
+]
